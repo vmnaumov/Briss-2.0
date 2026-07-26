@@ -1,13 +1,15 @@
 plugins {
     id 'java'
-    id 'com.github.johnrengelman.shadow' version '7.1.2'
+    id 'com.gradleup.shadow' version '9.1.0'
     id 'application'
     id 'eclipse'
-    id "com.diffplug.spotless" version "6.9.0"
+    id 'com.diffplug.spotless' version '7.0.2'
 }
 
-mainClassName = 'at.laborg.briss.Briss'
-applicationDefaultJvmArgs = ["-Xms128m", "-Xmx1024m"]
+application {
+    mainClass = 'at.laborg.briss.Briss'
+    applicationDefaultJvmArgs = ["-Xms128m", "-Xmx1024m"]
+}
 
 repositories {
     mavenCentral()
@@ -23,11 +25,12 @@ dependencies {
 
     testImplementation(platform('org.junit:junit-bom:5.10.3'))
     testImplementation('org.junit.jupiter:junit-jupiter')
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 java {
-    sourceCompatibility = "1.8"
-    targetCompatibility = "1.8"
+    sourceCompatibility = "21"
+    targetCompatibility = "21"
 }
 
 jar {
